@@ -1,0 +1,1903 @@
+/* ==========================================================================
+   MINIUS — Grupo I+D UTN (Physics, AI, Space & Robotics)
+   Design System faithful to UTN Facultad Regional Avellaneda (fra.utn.edu.ar)
+   ========================================================================== */
+
+:root {
+  /* Official UTN Avellaneda Global Palette (extracted from fra.utn.edu.ar) */
+  --utn-teal: #008591;         /* --e-global-color-text */
+  --utn-teal-dark: #006b75;
+  --utn-teal-light: #51a8b1;   /* --e-global-color-23c8c0f */
+  --utn-blue: #006d9f;         /* --e-global-color-accent */
+  --utn-blue-dark: #00547c;
+  --utn-navy: #042551;         /* Deep institutional navy */
+  --utn-navy-deep: #031938;
+  --utn-slate: #7494a3;        /* --e-global-color-46c137d */
+  --utn-sage: #6a9a9e;         /* --e-global-color-fbf0411 */
+
+  /* Neutrals */
+  --utn-black: #1a1a1a;        /* --e-global-color-primary */
+  --utn-dark: #333333;         /* --e-global-color-secondary */
+  --utn-muted: #54595f;
+  --utn-border: #d3d3d3;       /* --e-global-color-ce0c3ec */
+  --utn-border-soft: #e2e8f0;
+  --utn-surface-btn: #e6e7e8;  /* --e-global-color-55f1a09 */
+  --utn-bg-gray: #f5f5f5;      /* --e-global-color-2c74195 */
+  --utn-bg-ice: #f4f7f9;       /* --e-global-color-69df230 */
+  --utn-white: #ffffff;
+
+  /* Typography (matching fra.utn.edu.ar Google Fonts) */
+  --font-display: 'Poppins', 'Heebo', sans-serif;
+  --font-ui: 'Heebo', 'Roboto', sans-serif;
+  --font-body: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-editorial: 'Roboto Slab', Georgia, serif;
+
+  /* Layout & Elevation */
+  --container-max: 1220px;
+  --shadow-sm: 0 2px 6px rgba(4, 37, 81, 0.06);
+  --shadow-md: 0 8px 24px rgba(4, 37, 81, 0.10);
+  --shadow-lg: 0 16px 40px rgba(4, 37, 81, 0.16);
+  --radius-sharp: 0px;
+  --radius-subtle: 3px;
+  --transition: 0.22s ease;
+}
+
+/* Reset & Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--utn-dark);
+  background-color: var(--utn-white);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: var(--utn-blue);
+  text-decoration: none;
+  transition: color var(--transition), background-color var(--transition), border-color var(--transition);
+}
+
+a:hover {
+  color: var(--utn-teal);
+}
+
+h1, h2, h3, h4, h5 {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display);
+  color: var(--utn-black);
+  line-height: 1.25;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ==========================================================================
+   Top Institutional Utility Bar (UTN FRA style)
+   ========================================================================== */
+.top-bar {
+  background-color: var(--utn-blue);
+  color: var(--utn-white);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  border-bottom: 2px solid var(--utn-teal);
+}
+
+.top-bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 38px;
+  padding: 6px 0;
+  flex-wrap: wrap;
+}
+
+.top-bar-left,
+.top-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.top-bar a {
+  color: rgba(255, 255, 255, 0.92);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.top-bar a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.top-bar-sep {
+  opacity: 0.45;
+}
+
+.top-bar-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.top-bar svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Main Sticky Header & Navigation (faithful to fra.utn.edu.ar)
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: var(--utn-white);
+  border-bottom: 1px solid var(--utn-border-soft);
+  box-shadow: 0 2px 10px rgba(4, 37, 81, 0.06);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 78px;
+  padding: 10px 0;
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.brand-utn-logo {
+  height: 48px;
+  width: auto;
+  object-fit: contain;
+}
+
+.brand-divider {
+  width: 2px;
+  height: 38px;
+  background: linear-gradient(180deg, var(--utn-teal), var(--utn-blue));
+}
+
+.brand-minius {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.brand-minius-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--utn-navy);
+}
+
+.brand-minius-sub {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--utn-teal);
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nav-link {
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--utn-dark);
+  padding: 8px 11px;
+  position: relative;
+  white-space: nowrap;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 11px;
+  right: 11px;
+  bottom: 2px;
+  height: 2px;
+  background-color: var(--utn-teal);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transition);
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--utn-teal);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  transform: scaleX(1);
+}
+
+.btn-header-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--utn-blue);
+  color: var(--utn-white);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 10px 16px;
+  border-radius: var(--radius-sharp);
+  margin-left: 8px;
+}
+
+.btn-header-cta:hover {
+  background-color: var(--utn-teal);
+  color: var(--utn-white);
+}
+
+.mobile-menu-btn {
+  display: none;
+  background: var(--utn-bg-gray);
+  border: 1px solid var(--utn-border);
+  color: var(--utn-navy);
+  padding: 8px 10px;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   Hero Section — UTN Institutional Navy + Teal + Scientific Blueprint Grid
+   ========================================================================== */
+.hero {
+  position: relative;
+  background: linear-gradient(135deg, var(--utn-navy-deep) 0%, var(--utn-navy) 46%, #00587c 84%, var(--utn-teal) 100%);
+  color: var(--utn-white);
+  padding: 64px 0 72px;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(81, 168, 177, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(81, 168, 177, 0.09) 1px, transparent 1px);
+  background-size: 44px 44px;
+  pointer-events: none;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  right: -120px;
+  top: -120px;
+  width: 540px;
+  height: 540px;
+  border-radius: 50%;
+  border: 1px dashed rgba(81, 168, 177, 0.25);
+  box-shadow: 0 0 0 70px rgba(81, 168, 177, 0.04), 0 0 0 140px rgba(0, 133, 145, 0.03);
+  pointer-events: none;
+}
+
+.hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.82fr);
+  gap: 44px;
+  align-items: center;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background-color: rgba(0, 133, 145, 0.28);
+  border-left: 4px solid var(--utn-teal-light);
+  padding: 6px 14px;
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #e4f7f9;
+  margin-bottom: 18px;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+  font-weight: 700;
+  color: var(--utn-white);
+  letter-spacing: 0.02em;
+  line-height: 1.08;
+  margin-bottom: 10px;
+}
+
+.hero-title span {
+  display: block;
+  font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+  font-weight: 400;
+  color: #8ee0e8;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-top: 8px;
+}
+
+.hero-motto {
+  font-family: var(--font-editorial);
+  font-size: 1.12rem;
+  color: #ffffff;
+  border-left: 3px solid var(--utn-teal-light);
+  padding-left: 14px;
+  margin: 18px 0 18px;
+}
+
+.hero-lead {
+  font-size: 1.02rem;
+  color: rgba(255, 255, 255, 0.88);
+  max-width: 650px;
+  margin-bottom: 24px;
+}
+
+.hero-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin-bottom: 28px;
+  font-family: var(--font-ui);
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.hero-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.hero-meta-item strong {
+  color: #8ee0e8;
+  font-weight: 500;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Signature rectangular UTN buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-ui);
+  font-size: 14.5px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  padding: 13px 24px;
+  border-radius: var(--radius-sharp);
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.btn-primary {
+  background-color: var(--utn-teal);
+  color: var(--utn-white);
+  border-color: var(--utn-teal);
+}
+
+.btn-primary:hover {
+  background-color: var(--utn-teal-light);
+  border-color: var(--utn-teal-light);
+  color: var(--utn-navy-deep);
+}
+
+.btn-outline-light {
+  background-color: transparent;
+  color: var(--utn-white);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.btn-outline-light:hover {
+  background-color: var(--utn-white);
+  color: var(--utn-navy);
+  border-color: var(--utn-white);
+}
+
+.btn-blue {
+  background-color: var(--utn-blue);
+  color: var(--utn-white);
+  border-color: var(--utn-blue);
+}
+
+.btn-blue:hover {
+  background-color: var(--utn-teal);
+  border-color: var(--utn-teal);
+  color: var(--utn-white);
+}
+
+/* Hero Emblem Showcase Card */
+.hero-emblem-card {
+  background-color: var(--utn-white);
+  border-top: 5px solid var(--utn-teal);
+  box-shadow: var(--shadow-lg);
+  padding: 20px 22px 18px;
+  text-align: center;
+  position: relative;
+}
+
+.hero-emblem-img {
+  width: 100%;
+  max-width: 280px;
+  margin: 0 auto 12px;
+  object-fit: contain;
+}
+
+.hero-emblem-footer {
+  border-top: 1px solid var(--utn-border-soft);
+  padding-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  color: var(--utn-muted);
+}
+
+.hero-emblem-code {
+  font-weight: 600;
+  color: var(--utn-blue);
+  letter-spacing: 0.03em;
+}
+
+/* ==========================================================================
+   UTN-FRA Signature Quick-Access Institutional Tile Strip
+   (Directly inspired by the #006D9F quick-icon strip on fra.utn.edu.ar)
+   ========================================================================== */
+.quick-tiles {
+  background-color: var(--utn-white);
+  border-bottom: 1px solid var(--utn-border-soft);
+  position: relative;
+  z-index: 2;
+}
+
+.quick-tiles-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  margin-top: -24px;
+}
+
+.quick-tile {
+  background-color: var(--utn-blue);
+  color: var(--utn-white);
+  padding: 18px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: background-color var(--transition), transform var(--transition);
+  box-shadow: var(--shadow-sm);
+}
+
+.quick-tile:nth-child(even) {
+  background-color: var(--utn-teal);
+}
+
+.quick-tile:hover {
+  background-color: var(--utn-navy);
+  color: var(--utn-white);
+  transform: translateY(-3px);
+}
+
+.quick-tile-icon {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(255, 255, 255, 0.14);
+  flex-shrink: 0;
+}
+
+.quick-tile-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.quick-tile-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.quick-tile-title {
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.quick-tile-sub {
+  font-size: 12px;
+  opacity: 0.86;
+  margin-top: 2px;
+}
+
+/* ==========================================================================
+   KPI Stats Band
+   ========================================================================== */
+.kpi-band {
+  background-color: var(--utn-bg-ice);
+  border-bottom: 1px solid var(--utn-border-soft);
+  padding: 34px 0;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+}
+
+.kpi-card {
+  background-color: var(--utn-white);
+  border-left: 4px solid var(--utn-teal);
+  padding: 16px 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.kpi-card:nth-child(even) {
+  border-left-color: var(--utn-blue);
+}
+
+.kpi-value {
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--utn-navy);
+  line-height: 1.1;
+  margin-bottom: 4px;
+}
+
+.kpi-label {
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  color: var(--utn-muted);
+  line-height: 1.35;
+}
+
+/* ==========================================================================
+   Section Framing & UTN-FRA Solid Ribbon Headers
+   ========================================================================== */
+.section {
+  padding: 68px 0;
+}
+
+.section-alt {
+  background-color: var(--utn-bg-gray);
+}
+
+.section-ice {
+  background-color: var(--utn-bg-ice);
+}
+
+.section-header {
+  margin-bottom: 36px;
+}
+
+/* Signature UTN FRA solid teal/blue ribbon heading */
+.section-ribbon {
+  display: inline-block;
+  background-color: var(--utn-teal);
+  color: var(--utn-white);
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 6px 14px;
+  margin-bottom: 12px;
+}
+
+.section-ribbon-blue {
+  background-color: var(--utn-blue);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 2.8vw, 2.2rem);
+  font-weight: 700;
+  color: var(--utn-black);
+  margin-bottom: 10px;
+}
+
+.section-subtitle {
+  font-size: 1.02rem;
+  color: var(--utn-muted);
+  max-width: 780px;
+}
+
+.section-rule {
+  width: 68px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--utn-teal), var(--utn-blue));
+  margin-top: 14px;
+}
+
+/* ==========================================================================
+   Identity & "Why MINIUS" Block + UTN-FRA Style Rectangular Tabs
+   ========================================================================== */
+.concept-box {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 28px;
+  align-items: center;
+  background-color: var(--utn-white);
+  border: 1px solid var(--utn-border-soft);
+  border-left: 6px solid var(--utn-navy);
+  padding: 26px 30px;
+  margin-bottom: 36px;
+  box-shadow: var(--shadow-sm);
+}
+
+.concept-logo-wrap {
+  background-color: var(--utn-white);
+  padding: 8px;
+  text-align: center;
+}
+
+.concept-logo-wrap img {
+  max-height: 175px;
+  margin: 0 auto;
+}
+
+.concept-kicker {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--utn-teal);
+  margin-bottom: 6px;
+}
+
+.concept-quote {
+  font-family: var(--font-editorial);
+  font-size: 1.15rem;
+  color: var(--utn-navy);
+  font-weight: 500;
+  margin-top: 10px;
+  margin-bottom: 0;
+}
+
+/* UTN-FRA signature #E6E7E8 rectangular category tabs */
+.utn-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 24px;
+  border-bottom: 2px solid var(--utn-teal);
+  padding-bottom: 6px;
+}
+
+.utn-tab-btn {
+  background-color: var(--utn-surface-btn);
+  color: var(--utn-teal);
+  border: none;
+  border-radius: var(--radius-sharp);
+  font-family: var(--font-ui);
+  font-size: 15px;
+  font-weight: 500;
+  padding: 13px 22px;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.utn-tab-btn:hover {
+  background-color: var(--utn-blue);
+  color: var(--utn-white);
+}
+
+.utn-tab-btn.active {
+  background-color: var(--utn-teal);
+  color: var(--utn-white);
+}
+
+.tab-panel {
+  display: none;
+  animation: fadeIn 0.28s ease;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Mission & Objectives Layout */
+.mission-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.panel-card {
+  background-color: var(--utn-white);
+  border: 1px solid var(--utn-border-soft);
+  border-top: 4px solid var(--utn-teal);
+  padding: 26px;
+  box-shadow: var(--shadow-sm);
+}
+
+.panel-card-blue {
+  border-top-color: var(--utn-blue);
+}
+
+.panel-card h3 {
+  font-size: 1.2rem;
+  color: var(--utn-navy);
+  margin-bottom: 12px;
+}
+
+.check-list {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+.check-list li {
+  position: relative;
+  padding-left: 22px;
+  font-size: 0.95rem;
+}
+
+.check-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 10px;
+  height: 10px;
+  background-color: var(--utn-teal);
+}
+
+.check-list li strong {
+  color: var(--utn-navy);
+}
+
+.two-col-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 28px;
+}
+
+/* Convergence units & departments */
+.units-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.unit-card {
+  background-color: var(--utn-white);
+  border: 1px solid var(--utn-border-soft);
+  border-top: 4px solid var(--utn-blue);
+  padding: 18px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.unit-acronym {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--utn-teal);
+  margin-bottom: 6px;
+}
+
+.unit-name {
+  font-size: 0.9rem;
+  color: var(--utn-dark);
+  line-height: 1.4;
+}
+
+.depts-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.dept-pill {
+  background-color: var(--utn-navy);
+  color: var(--utn-white);
+  padding: 14px 16px;
+  font-family: var(--font-ui);
+  font-size: 14.5px;
+  font-weight: 500;
+  border-left: 4px solid var(--utn-teal-light);
+}
+
+/* Highlights / Milestones Cards */
+.milestones-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.milestone-card {
+  background-color: var(--utn-white);
+  border: 1px solid var(--utn-border-soft);
+  border-left: 5px solid var(--utn-teal);
+  padding: 22px 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.milestone-tag {
+  display: inline-block;
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--utn-white);
+  background-color: var(--utn-blue);
+  padding: 3px 9px;
+  margin-bottom: 10px;
+}
+
+/* ==========================================================================
+   Research Lines Cards (#lineas)
+   ========================================================================== */
+.lines-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.line-card {
+  background-color: var(--utn-white);
+  border: 1px solid var(--utn-border-soft);
+  border-top: 5px solid var(--utn-teal);
+  padding: 26px 24px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition), border-top-color var(--transition);
+}
+
+.line-card:nth-child(even) {
+  border-top-color: var(--utn-blue);
+}
+
+.line-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.line-card.line-card-wide {
+  grid-column: span 1;
+}
+
+.line-icon {
+  width: 48px;
+  height: 48px;
+  background-color: var(--utn-bg-ice);
+  color: var(--utn-teal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  border: 1px solid rgba(0, 133, 145, 0.2);
+}
+
+.line-card:nth-child(even) .line-icon {
+  color: var(--utn-blue);
+}
+
+.line-icon svg {
+  width: 26px;
+  height: 26px;
+}
+
+.line-card h3 {
+  font-size: 1.15rem;
+  color: var(--utn-navy);
+  margin-bottom: 10px;
+}
+
+.line-card p {
+  font-size: 0.94rem;
+  color: var(--utn-muted);
+  flex-grow: 1;
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.tech-tag {
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--utn-teal-dark);
+  background-color: #e6f4f6;
+  padding: 3px 9px;
+}
+
+/* ==========================================================================
+   Projects & Work Plan Section (#proyectos)
+   ========================================================================== */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.filter-pill {
+  background-color: var(--utn-white);
+  border: 1px solid var(--utn-border);
+  color: var(--utn-dark);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 7px 14px;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.filter-pill:hover,
+.filter-pill.active {
+  background-color: var(--utn-blue);
+  border-color: var(--utn-blue);
+  color: var(--utn-white);
+}
+
+.search-input {
+  font-family: var(--font-body);
+  font-size: 14px;
+  padding: 9px 14px;
+  border: 1px solid var(--utn-border);
+  background-color: var(--utn-white);
+  color: var(--utn-black);
+  width: 280px;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.search-input:focus {
+  outline: 2px solid var(--utn-teal);
+  border-color: var(--utn-teal);
+}
+
+/* Flagship Work Plan Cards */
+.workplan-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.project-card {
+  background-color: var(--utn-white);
+  border: 1px solid var(--utn-border-soft);
+  border-left: 4px solid var(--utn-teal);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.project-card.featured {
+  border-left-color: var(--utn-blue);
+  background: linear-gradient(180deg, #ffffff 0%, #f9fcfd 100%);
+}
+
+.project-meta-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.project-period {
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--utn-navy);
+  letter-spacing: 0.03em;
+}
+
+.status-badge {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 3px 9px;
+}
+
+.status-aprobado {
+  background-color: #dff5e8;
+  color: #14633a;
+  border: 1px solid #b4e4c9;
+}
+
+.status-curso {
+  background-color: #e0f5f7;
+  color: var(--utn-teal-dark);
+}
+
+.status-eval {
+  background-color: #fff3d6;
+  color: #8a5a00;
+}
+
+.status-proy {
+  background-color: #e6eff8;
+  color: var(--utn-blue-dark);
+}
+
+.status-code {
+  background-color: var(--utn-navy);
+  color: var(--utn-white);
+}
+
+.project-card h4 {
+  font-size: 1.04rem;
+  color: var(--utn-black);
+  margin: 2px 0;
+}
+
+.project-card p {
+  font-size: 0.92rem;
+  color: var(--utn-muted);
+  margin: 0;
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 4px;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   Team / Organizational Structure (#equipo)
+   ========================================================================== */
+.governance-bar {
+  background-color: var(--utn-navy);
+  color: var(--utn-white);
+  padding: 22px 26px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 28px;
+  border-left: 6px solid var(--utn-teal);
+}
+
+.gov-label {
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #8ee0e8;
+  margin-bottom: 4px;
+}
+
+.gov-value {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--utn-white);
+}
+
+.gov-sub {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.staff-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.staff-card {
+  background-color: var(--utn-white);
+  border: 1px solid var(--utn-border-soft);
+  border-top: 3px solid var(--utn-teal);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.staff-card.director {
+  grid-column: 1 / -1;
+  border-top: 5px solid var(--utn-blue);
+  background: linear-gradient(90deg, #f4f9fb 0%, #ffffff 45%);
+  grid-template-columns: 120px 1fr;
+  gap: 22px;
+}
+
+.staff-photo-wrap {
+  width: 96px;
+  height: 116px;
+  background-color: var(--utn-bg-ice);
+  border: 1px solid var(--utn-border-soft);
+  border-bottom: 3px solid var(--utn-teal);
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.staff-card.director .staff-photo-wrap {
+  width: 120px;
+  height: 144px;
+  border-bottom-color: var(--utn-blue);
+}
+
+.staff-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.staff-photo-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 8px 6px;
+  text-align: center;
+  color: var(--utn-slate);
+  background: linear-gradient(180deg, #f4f7f9 0%, #e9f0f4 100%);
+}
+
+.staff-card.director .staff-photo-placeholder {
+  background: linear-gradient(180deg, #eaf3f7 0%, #dceaf1 100%);
+}
+
+.staff-photo-silhouette {
+  width: 34px;
+  height: 34px;
+  color: var(--utn-teal);
+  opacity: 0.72;
+}
+
+.staff-card.director .staff-photo-silhouette {
+  width: 42px;
+  height: 42px;
+  color: var(--utn-blue);
+}
+
+.staff-photo-initials {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--utn-navy);
+  line-height: 1.1;
+}
+
+.staff-photo-hint {
+  font-family: var(--font-ui);
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--utn-muted);
+  margin-top: 2px;
+}
+
+.staff-info {
+  min-width: 0;
+}
+
+.staff-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.staff-name {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--utn-navy);
+  margin: 0;
+}
+
+.staff-role-tag {
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 3px 9px;
+  background-color: var(--utn-teal);
+  color: var(--utn-white);
+  white-space: nowrap;
+}
+
+.staff-card.director .staff-role-tag {
+  background-color: var(--utn-blue);
+}
+
+.staff-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  color: var(--utn-teal-dark);
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.staff-bio {
+  font-size: 0.88rem;
+  color: var(--utn-muted);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Semillero Accordion */
+.semillero-box {
+  margin-top: 32px;
+  background-color: var(--utn-white);
+  border: 1px solid var(--utn-border-soft);
+}
+
+.semillero-toggle {
+  width: 100%;
+  background-color: var(--utn-bg-ice);
+  border: none;
+  border-left: 5px solid var(--utn-blue);
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--utn-navy);
+  text-align: left;
+}
+
+.semillero-toggle:hover {
+  background-color: #e9f2f6;
+}
+
+.semillero-content {
+  display: none;
+  padding: 24px;
+  border-top: 1px solid var(--utn-border-soft);
+}
+
+.semillero-content.open {
+  display: block;
+}
+
+.semillero-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.semillero-group h4 {
+  font-size: 0.96rem;
+  color: var(--utn-teal-dark);
+  border-bottom: 2px solid var(--utn-bg-ice);
+  padding-bottom: 6px;
+  margin-bottom: 10px;
+}
+
+.semillero-group p {
+  font-size: 0.88rem;
+  color: var(--utn-dark);
+  margin-bottom: 8px;
+}
+
+/* ==========================================================================
+   Scientific Output, Transfers & Networks (#produccion)
+   ========================================================================== */
+.output-list {
+  display: grid;
+  gap: 14px;
+}
+
+.output-item {
+  background-color: var(--utn-white);
+  border: 1px solid var(--utn-border-soft);
+  border-left: 4px solid var(--utn-blue);
+  padding: 18px 22px;
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 18px;
+  align-items: start;
+  box-shadow: var(--shadow-sm);
+}
+
+.output-year {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--utn-teal);
+  background-color: var(--utn-bg-ice);
+  text-align: center;
+  padding: 8px 6px;
+  border: 1px solid rgba(0, 133, 145, 0.18);
+}
+
+.output-body h4 {
+  font-size: 1rem;
+  color: var(--utn-navy);
+  margin-bottom: 5px;
+}
+
+.output-body p {
+  font-size: 0.91rem;
+  color: var(--utn-muted);
+  margin-bottom: 6px;
+}
+
+.output-body p:last-child {
+  margin-bottom: 0;
+}
+
+.network-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.network-card {
+  background-color: var(--utn-white);
+  border: 1px solid var(--utn-border-soft);
+  border-top: 4px solid var(--utn-blue);
+  padding: 22px;
+  box-shadow: var(--shadow-sm);
+}
+
+.network-card h4 {
+  color: var(--utn-navy);
+  font-size: 1.03rem;
+  margin-bottom: 6px;
+}
+
+.network-badge {
+  display: inline-block;
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--utn-teal-dark);
+  background-color: #e6f4f6;
+  padding: 3px 9px;
+  margin-bottom: 10px;
+}
+
+/* Patent Highlight Banner */
+.patent-banner {
+  background: linear-gradient(135deg, var(--utn-navy) 0%, var(--utn-blue) 100%);
+  color: var(--utn-white);
+  padding: 24px 28px;
+  margin-bottom: 20px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.patent-col {
+  border-left: 3px solid var(--utn-teal-light);
+  padding-left: 16px;
+}
+
+.patent-col h4 {
+  color: #ffffff;
+  font-size: 1.04rem;
+  margin-bottom: 6px;
+}
+
+.patent-col p {
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+/* ==========================================================================
+   Infrastructure, Library & Acronym Glossary (#infraestructura)
+   ========================================================================== */
+.infra-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-bottom: 34px;
+}
+
+.infra-card {
+  background-color: var(--utn-white);
+  border: 1px solid var(--utn-border-soft);
+  border-top: 4px solid var(--utn-teal);
+  padding: 26px 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.infra-card:nth-child(2) {
+  border-top-color: var(--utn-blue);
+}
+
+.infra-card h3 {
+  font-size: 1.15rem;
+  color: var(--utn-navy);
+  margin-bottom: 12px;
+}
+
+.biblio-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.biblio-stat {
+  background-color: var(--utn-bg-ice);
+  padding: 10px 8px;
+  text-align: center;
+  border-bottom: 3px solid var(--utn-teal);
+}
+
+.biblio-stat strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--utn-navy);
+}
+
+.biblio-stat span {
+  font-size: 11px;
+  color: var(--utn-muted);
+  line-height: 1.2;
+  display: block;
+}
+
+/* Acronyms Glossary */
+.glossary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px 16px;
+  margin-top: 16px;
+}
+
+.glossary-item {
+  font-size: 0.86rem;
+  padding: 8px 10px;
+  background-color: var(--utn-bg-gray);
+  border-left: 3px solid var(--utn-teal);
+}
+
+.glossary-item strong {
+  color: var(--utn-navy);
+  font-family: var(--font-ui);
+}
+
+/* ==========================================================================
+   Contact Section (#contacto)
+   ========================================================================== */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.contact-info-card {
+  background-color: var(--utn-navy);
+  color: var(--utn-white);
+  padding: 32px;
+  border-top: 5px solid var(--utn-teal);
+}
+
+.contact-info-card h3 {
+  color: var(--utn-white);
+  font-size: 1.35rem;
+  margin-bottom: 14px;
+}
+
+.contact-info-card p {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.94rem;
+}
+
+.contact-list {
+  list-style: none;
+  display: grid;
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.contact-list li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 0.93rem;
+}
+
+.contact-list strong {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #8ee0e8;
+}
+
+.contact-list a {
+  color: var(--utn-white);
+}
+
+.contact-list a:hover {
+  color: #8ee0e8;
+}
+
+.contact-form-card {
+  background-color: var(--utn-white);
+  border: 1px solid var(--utn-border-soft);
+  border-top: 5px solid var(--utn-blue);
+  padding: 32px;
+  box-shadow: var(--shadow-sm);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--utn-navy);
+  margin-bottom: 6px;
+}
+
+.form-control {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  padding: 11px 13px;
+  border: 1px solid var(--utn-border);
+  background-color: var(--utn-bg-gray);
+  color: var(--utn-black);
+  border-radius: var(--radius-sharp);
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--utn-teal);
+  background-color: var(--utn-white);
+}
+
+.form-feedback {
+  display: none;
+  margin-top: 14px;
+  padding: 12px 16px;
+  background-color: #e0f5f7;
+  border-left: 4px solid var(--utn-teal);
+  color: var(--utn-navy);
+  font-size: 0.92rem;
+}
+
+.form-feedback.show {
+  display: block;
+}
+
+/* ==========================================================================
+   Official UTN-FRA Footer (Mirroring fra.utn.edu.ar footer architecture)
+   ========================================================================== */
+.site-footer {
+  background-color: var(--utn-bg-gray);
+  border-top: 5px solid var(--utn-teal);
+  color: var(--utn-dark);
+  padding-top: 48px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 28px;
+  padding-bottom: 38px;
+}
+
+.footer-brand-logo {
+  height: 54px;
+  width: auto;
+  margin-bottom: 14px;
+}
+
+.footer-sede-header {
+  background-color: var(--utn-blue);
+  color: var(--utn-white);
+  font-family: var(--font-ui);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 8px 14px;
+  margin-bottom: 14px;
+}
+
+.footer-sede-list {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: var(--utn-muted);
+}
+
+.footer-bottom {
+  background-color: var(--utn-navy);
+  color: rgba(255, 255, 255, 0.84);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  padding: 16px 0;
+}
+
+.footer-bottom-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 1100px) {
+  .quick-tiles-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .kpi-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .units-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .lines-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 920px) {
+  .main-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: var(--utn-white);
+    flex-direction: column;
+    align-items: stretch;
+    padding: 16px 24px 22px;
+    border-bottom: 3px solid var(--utn-teal);
+    box-shadow: var(--shadow-md);
+  }
+
+  .main-nav.open {
+    display: flex;
+  }
+
+  .btn-header-cta {
+    margin-left: 0;
+    margin-top: 8px;
+    justify-content: center;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .hero-grid,
+  .concept-box,
+  .mission-grid,
+  .milestones-grid,
+  .workplan-grid,
+  .staff-grid,
+  .semillero-grid,
+  .network-grid,
+  .patent-banner,
+  .infra-grid,
+  .contact-grid,
+  .governance-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .two-col-list,
+  .depts-strip,
+  .glossary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .quick-tiles-grid {
+    grid-template-columns: repeat(2, 1fr);
+    margin-top: 0;
+    padding-top: 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 0 16px;
+  }
+  .top-bar {
+    display: none;
+  }
+  .brand-group {
+    gap: 10px;
+  }
+  .brand-utn-logo {
+    height: 34px;
+  }
+  .brand-minius-title {
+    font-size: 15px;
+  }
+  .brand-minius-sub {
+    font-size: 10px;
+  }
+  .hero {
+    padding: 40px 0 48px;
+  }
+  .hero-grid > *,
+  .concept-box > *,
+  .staff-card,
+  .project-card,
+  .panel-card {
+    min-width: 0;
+  }
+  .hero-actions .btn {
+    width: 100%;
+  }
+  .search-input {
+    width: 100%;
+  }
+  .staff-card,
+  .staff-card.director {
+    grid-template-columns: 78px 1fr;
+    gap: 14px;
+    padding: 14px 16px;
+  }
+  .staff-photo-wrap,
+  .staff-card.director .staff-photo-wrap {
+    width: 78px;
+    height: 96px;
+  }
+  .staff-header {
+    flex-wrap: wrap;
+  }
+  .utn-tab-btn {
+    padding: 10px 14px;
+    font-size: 13.5px;
+  }
+  .quick-tiles-grid,
+  .kpi-grid,
+  .lines-grid,
+  .units-grid,
+  .footer-grid,
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+  .output-item {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .output-year {
+    width: fit-content;
+    padding: 4px 12px;
+  }
+}
